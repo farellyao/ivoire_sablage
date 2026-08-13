@@ -90,8 +90,15 @@ function ivoire_sablage_init_theme_content() {
 
     // Create the pages programmatically
     foreach ( $pages_definition as $key => $data ) {
-        // Double check if page already exists by title
-        $existing_page = get_page_by_title( $data['title'] );
+        // Double check if page already exists by title using get_posts (since get_page_by_title is deprecated since WP 6.2)
+        $existing_pages = get_posts( array(
+            'post_type'   => 'page',
+            'title'       => $data['title'],
+            'post_status' => 'any',
+            'numberposts' => 1
+        ) );
+        $existing_page = ! empty( $existing_pages ) ? $existing_pages[0] : null;
+
         if ( ! $existing_page ) {
             $post_id = wp_insert_post( array(
                 'post_title'   => $data['title'],

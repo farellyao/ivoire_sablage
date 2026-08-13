@@ -161,19 +161,19 @@ class IvoireSablage_FPDF {
     }
 
     public function SetTitle($title, $isUTF8=false) {
-        $this->metadata['Title'] = $isUTF8 ? $title : utf8_decode($title);
+        $this->metadata['Title'] = $isUTF8 ? $title : mb_convert_encoding($title, 'ISO-8859-1', 'UTF-8');
     }
 
     public function SetAuthor($author, $isUTF8=false) {
-        $this->metadata['Author'] = $isUTF8 ? $author : utf8_decode($author);
+        $this->metadata['Author'] = $isUTF8 ? $author : mb_convert_encoding($author, 'ISO-8859-1', 'UTF-8');
     }
 
     public function SetSubject($subject, $isUTF8=false) {
-        $this->metadata['Subject'] = $isUTF8 ? $subject : utf8_decode($subject);
+        $this->metadata['Subject'] = $isUTF8 ? $subject : mb_convert_encoding($subject, 'ISO-8859-1', 'UTF-8');
     }
 
     public function SetCreator($creator, $isUTF8=false) {
-        $this->metadata['Creator'] = $isUTF8 ? $creator : utf8_decode($creator);
+        $this->metadata['Creator'] = $isUTF8 ? $creator : mb_convert_encoding($creator, 'ISO-8859-1', 'UTF-8');
     }
 
     public function Error($msg) {
@@ -671,11 +671,11 @@ class IvoireSablagePDF extends IvoireSablage_FPDF {
         $this->SetFont( 'Helvetica', '', 8 );
         $this->SetTextColor( 75, 85, 99 );
         $this->SetX( 80 );
-        $this->Cell( 115, 4, utf8_decode( 'Sablage - Décapage - Peinture Industrielle - Revêtement de Sol' ), 0, 1, 'R' );
+        $this->Cell( 115, 4, mb_convert_encoding( 'Sablage - Décapage - Peinture Industrielle - Revêtement de Sol', 'ISO-8859-1', 'UTF-8' ), 0, 1, 'R' );
         $this->SetX( 80 );
-        $this->Cell( 115, 4, utf8_decode( 'Yopougon Zone Industrielle, Abidjan, Côte d\'Ivoire' ), 0, 1, 'R' );
+        $this->Cell( 115, 4, mb_convert_encoding( 'Yopougon Zone Industrielle, Abidjan, Côte d\'Ivoire', 'ISO-8859-1', 'UTF-8' ), 0, 1, 'R' );
         $this->SetX( 80 );
-        $this->Cell( 115, 4, utf8_decode( 'Tél: +225 01 03 86 39 20 | Email: ivoiresablage@gmail.com' ), 0, 1, 'R' );
+        $this->Cell( 115, 4, mb_convert_encoding( 'Tél: +225 01 03 86 39 20 | Email: ivoiresablage@gmail.com', 'ISO-8859-1', 'UTF-8' ), 0, 1, 'R' );
 
         $this->Ln( 15 );
         // Accent Bar
@@ -693,8 +693,8 @@ class IvoireSablagePDF extends IvoireSablage_FPDF {
 
         $this->SetFont( 'Helvetica', 'I', 7 );
         $this->SetTextColor( 100, 110, 120 );
-        $this->Cell( 0, 4, utf8_decode( 'IVOIRE SABLAGE — Spécialiste des travaux de sablage, traitement de surfaces, peinture industrielle.' ), 0, 1, 'C' );
-        $this->Cell( 0, 4, utf8_decode( 'Conditions : Validité de l\'offre 30 jours. Règlement selon entente contractuelle.' ), 0, 1, 'C' );
+        $this->Cell( 0, 4, mb_convert_encoding( 'IVOIRE SABLAGE — Spécialiste des travaux de sablage, traitement de surfaces, peinture industrielle.', 'ISO-8859-1', 'UTF-8' ), 0, 1, 'C' );
+        $this->Cell( 0, 4, mb_convert_encoding( 'Conditions : Validité de l\'offre 30 jours. Règlement selon entente contractuelle.', 'ISO-8859-1', 'UTF-8' ), 0, 1, 'C' );
         $this->Cell( 0, 4, 'Page ' . $this->PageNo(), 0, 0, 'C' );
     }
 }
@@ -747,27 +747,27 @@ function is_handle_pdf_generation() {
     // Document Title and Info Block
     $pdf->SetFont( 'Helvetica', 'B', 14 );
     $pdf->SetTextColor( 17, 24, 39 );
-    $pdf->Cell( 90, 8, utf8_decode( 'DEVIS PROFESSIONNEL' ), 0, 0 );
+    $pdf->Cell( 90, 8, mb_convert_encoding( 'DEVIS PROFESSIONNEL', 'ISO-8859-1', 'UTF-8' ), 0, 0 );
 
     $pdf->SetFont( 'Helvetica', 'B', 9 );
     $pdf->SetTextColor( 2, 75, 144 );
-    $pdf->Cell( 90, 8, utf8_decode( 'INFORMATIONS CLIENT' ), 0, 1, 'R' );
+    $pdf->Cell( 90, 8, mb_convert_encoding( 'INFORMATIONS CLIENT', 'ISO-8859-1', 'UTF-8' ), 0, 1, 'R' );
 
     $pdf->SetFont( 'Helvetica', '', 9 );
     $pdf->SetTextColor( 55, 65, 81 );
-    $pdf->Cell( 90, 5, utf8_decode( 'Numéro : ' . $num_devis ), 0, 0 );
+    $pdf->Cell( 90, 5, mb_convert_encoding( 'Numéro : ' . $num_devis, 'ISO-8859-1', 'UTF-8' ), 0, 0 );
     $pdf->SetFont( 'Helvetica', 'B', 9 );
-    $pdf->Cell( 90, 5, utf8_decode( $prenom_nom ), 0, 1, 'R' );
+    $pdf->Cell( 90, 5, mb_convert_encoding( $prenom_nom, 'ISO-8859-1', 'UTF-8' ), 0, 1, 'R' );
 
     $pdf->SetFont( 'Helvetica', '', 9 );
-    $pdf->Cell( 90, 5, utf8_decode( 'Date : ' . $date_creation ), 0, 0 );
-    $pdf->Cell( 90, 5, utf8_decode( $entreprise ? 'Entreprise : ' . $entreprise : '' ), 0, 1, 'R' );
+    $pdf->Cell( 90, 5, mb_convert_encoding( 'Date : ' . $date_creation, 'ISO-8859-1', 'UTF-8' ), 0, 0 );
+    $pdf->Cell( 90, 5, mb_convert_encoding( $entreprise ? 'Entreprise : ' . $entreprise : '', 'ISO-8859-1', 'UTF-8' ), 0, 1, 'R' );
 
-    $pdf->Cell( 90, 5, utf8_decode( 'Validité : 30 jours' ), 0, 0 );
-    $pdf->Cell( 90, 5, utf8_decode( 'Adresse : ' . $adresse . ' ' . $ville ), 0, 1, 'R' );
+    $pdf->Cell( 90, 5, mb_convert_encoding( 'Validité : 30 jours', 'ISO-8859-1', 'UTF-8' ), 0, 0 );
+    $pdf->Cell( 90, 5, mb_convert_encoding( 'Adresse : ' . $adresse . ' ' . $ville, 'ISO-8859-1', 'UTF-8' ), 0, 1, 'R' );
 
     $pdf->Cell( 90, 5, '', 0, 0 );
-    $pdf->Cell( 90, 5, utf8_decode( 'Tél : ' . $telephone . ' | Email : ' . $email ), 0, 1, 'R' );
+    $pdf->Cell( 90, 5, mb_convert_encoding( 'Tél : ' . $telephone . ' | Email : ' . $email, 'ISO-8859-1', 'UTF-8' ), 0, 1, 'R' );
 
     $pdf->Ln( 6 );
 
@@ -779,17 +779,17 @@ function is_handle_pdf_generation() {
     $pdf->SetXY( 18, $pdf->GetY() + 2 );
     $pdf->SetFont( 'Helvetica', 'B', 9 );
     $pdf->SetTextColor( 2, 75, 144 );
-    $pdf->Cell( 174, 4, utf8_decode( 'SPÉCIFICATIONS DU CHANTIER' ), 0, 1 );
+    $pdf->Cell( 174, 4, mb_convert_encoding( 'SPÉCIFICATIONS DU CHANTIER', 'ISO-8859-1', 'UTF-8' ), 0, 1 );
 
     $pdf->SetFont( 'Helvetica', '', 8 );
     $pdf->SetTextColor( 55, 65, 81 );
     $pdf->SetX( 18 );
-    $pdf->Cell( 55, 4, utf8_decode( 'Prestation principale : ' . $prestation ), 0, 0 );
-    $pdf->Cell( 55, 4, utf8_decode( 'Type de surface : ' . $surface_type ), 0, 0 );
-    $pdf->Cell( 64, 4, utf8_decode( 'Surface approx : ' . $surface_approx . ' m²' ), 0, 1 );
+    $pdf->Cell( 55, 4, mb_convert_encoding( 'Prestation principale : ' . $prestation, 'ISO-8859-1', 'UTF-8' ), 0, 0 );
+    $pdf->Cell( 55, 4, mb_convert_encoding( 'Type de surface : ' . $surface_type, 'ISO-8859-1', 'UTF-8' ), 0, 0 );
+    $pdf->Cell( 64, 4, mb_convert_encoding( 'Surface approx : ' . $surface_approx . ' m²', 'ISO-8859-1', 'UTF-8' ), 0, 1 );
 
     $pdf->SetX( 18 );
-    $pdf->Cell( 174, 4, utf8_decode( 'Intervention planifiée : ' . ( $date_interv ? date('d/m/Y', strtotime($date_interv)) : 'À convenir' ) ), 0, 1 );
+    $pdf->Cell( 174, 4, mb_convert_encoding( 'Intervention planifiée : ' . ( $date_interv ? date('d/m/Y', strtotime($date_interv)) : 'À convenir' ), 'ISO-8859-1', 'UTF-8' ), 0, 1 );
 
     $pdf->Ln( 10 );
 
@@ -799,10 +799,10 @@ function is_handle_pdf_generation() {
     $pdf->SetTextColor( 255, 255, 255 );
     $pdf->SetDrawColor( 2, 75, 144 );
 
-    $pdf->Cell( 95, 8, utf8_decode( '  Désignation des prestations' ), 1, 0, 'L', true );
-    $pdf->Cell( 25, 8, utf8_decode( 'Qté' ), 1, 0, 'C', true );
-    $pdf->Cell( 30, 8, utf8_decode( 'Prix Unitaire' ), 1, 0, 'R', true );
-    $pdf->Cell( 30, 8, utf8_decode( 'Montant HT' ), 1, 1, 'R', true );
+    $pdf->Cell( 95, 8, mb_convert_encoding( '  Désignation des prestations', 'ISO-8859-1', 'UTF-8' ), 1, 0, 'L', true );
+    $pdf->Cell( 25, 8, mb_convert_encoding( 'Qté', 'ISO-8859-1', 'UTF-8' ), 1, 0, 'C', true );
+    $pdf->Cell( 30, 8, mb_convert_encoding( 'Prix Unitaire', 'ISO-8859-1', 'UTF-8' ), 1, 0, 'R', true );
+    $pdf->Cell( 30, 8, mb_convert_encoding( 'Montant HT', 'ISO-8859-1', 'UTF-8' ), 1, 1, 'R', true );
 
     $pdf->SetFont( 'Helvetica', '', 9 );
     $pdf->SetTextColor( 17, 24, 39 );
@@ -824,7 +824,7 @@ function is_handle_pdf_generation() {
 
         // We write designation first
         $pdf->SetXY( $x_start + 2, $y_start );
-        $pdf->Cell( 93, 7, utf8_decode( $item['description'] ), 0, 0, 'L' );
+        $pdf->Cell( 93, 7, mb_convert_encoding( $item['description'], 'ISO-8859-1', 'UTF-8' ), 0, 0, 'L' );
 
         // Draw normal columns
         $pdf->SetXY( $x_start + 95, $y_start );
@@ -844,12 +844,12 @@ function is_handle_pdf_generation() {
     $pdf->SetXY( 15, $summary_y );
     $pdf->SetFont( 'Helvetica', 'B', 8 );
     $pdf->SetTextColor( 2, 75, 144 );
-    $pdf->Cell( 90, 4, utf8_decode( 'CONDITIONS DE RÈGLEMENT' ), 0, 1 );
+    $pdf->Cell( 90, 4, mb_convert_encoding( 'CONDITIONS DE RÈGLEMENT', 'ISO-8859-1', 'UTF-8' ), 0, 1 );
     $pdf->SetFont( 'Helvetica', '', 8 );
     $pdf->SetTextColor( 100, 110, 120 );
-    $pdf->Cell( 90, 4, utf8_decode( '- Acompte à la commande : 40%' ), 0, 1 );
-    $pdf->Cell( 90, 4, utf8_decode( '- Solde après réception des travaux : 60%' ), 0, 1 );
-    $pdf->Cell( 90, 4, utf8_decode( '- Les travaux débutent après réception du devis signé et visé.' ), 0, 1 );
+    $pdf->Cell( 90, 4, mb_convert_encoding( '- Acompte à la commande : 40%', 'ISO-8859-1', 'UTF-8' ), 0, 1 );
+    $pdf->Cell( 90, 4, mb_convert_encoding( '- Solde après réception des travaux : 60%', 'ISO-8859-1', 'UTF-8' ), 0, 1 );
+    $pdf->Cell( 90, 4, mb_convert_encoding( '- Les travaux débutent après réception du devis signé et visé.', 'ISO-8859-1', 'UTF-8' ), 0, 1 );
 
     // Totals Grid right
     $pdf->SetXY( 110, $summary_y );
@@ -882,12 +882,12 @@ function is_handle_pdf_generation() {
     $pdf->SetFont( 'Helvetica', 'B', 8 );
     $pdf->SetTextColor( 17, 24, 39 );
     $pdf->Cell( 90, 4, 'POUR IVOIRE SABLAGE', 0, 0, 'L' );
-    $pdf->Cell( 90, 4, utf8_decode( 'BON POUR ACCORD (Cachet et Signature Client)' ), 0, 1, 'R' );
+    $pdf->Cell( 90, 4, mb_convert_encoding( 'BON POUR ACCORD (Cachet et Signature Client)', 'ISO-8859-1', 'UTF-8' ), 0, 1, 'R' );
 
     $pdf->SetFont( 'Helvetica', 'I', 7 );
     $pdf->SetTextColor( 150, 150, 150 );
-    $pdf->Cell( 90, 15, utf8_decode( 'La direction commerciale' ), 0, 0, 'L' );
-    $pdf->Cell( 90, 15, utf8_decode( 'Mention manuscrite "Lu et approuvé"' ), 0, 1, 'R' );
+    $pdf->Cell( 90, 15, mb_convert_encoding( 'La direction commerciale', 'ISO-8859-1', 'UTF-8' ), 0, 0, 'L' );
+    $pdf->Cell( 90, 15, mb_convert_encoding( 'Mention manuscrite "Lu et approuvé"', 'ISO-8859-1', 'UTF-8' ), 0, 1, 'R' );
 
     // Output directly to browser inline view
     $pdf->Output( 'I', 'Devis-Ivoire-Sablage-' . $num_devis . '.pdf' );
