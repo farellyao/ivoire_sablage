@@ -224,7 +224,7 @@
 
         <div class="footer-bottom">
             <div class="copyright-text">
-                &copy; <?php echo date('Y'); ?> **IVOIRE SABLAGE** — Tous droits réservés.
+                &copy; <?php echo date('Y'); ?> <strong>IVOIRE SABLAGE</strong> — Tous droits réservés.
             </div>
             <div class="footer-bottom-links">
                 <a href="<?php echo esc_url( get_permalink(get_option('is_page_legal_id')) ); ?>">Mentions légales</a>

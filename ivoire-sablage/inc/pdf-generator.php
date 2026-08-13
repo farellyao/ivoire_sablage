@@ -1,10 +1,10 @@
 <?php
 /**
  * Fully native, self-contained FPDF class (Version 1.86).
- * This eliminates the need for external system commands or packages to generate beautiful PDF files.
+ * This class is prefixed as IvoireSablage_FPDF to prevent name clashes with other third-party WordPress plugins.
  */
 
-class FPDF {
+class IvoireSablage_FPDF {
     protected $page;               // current page number
     protected $n;                  // current object number
     protected $offsets;            // array of object offsets
@@ -652,9 +652,9 @@ class FPDF {
 
 
 /**
- * Class to structure and format the professional PDF quote using FPDF.
+ * Class to structure and format the professional PDF quote using prefixed IvoireSablage_FPDF.
  */
-class IvoireSablagePDF extends FPDF {
+class IvoireSablagePDF extends IvoireSablage_FPDF {
     function Header() {
         // Logo
         $logo = get_template_directory() . '/assets/images/logo.jpeg';
@@ -809,7 +809,6 @@ function is_handle_pdf_generation() {
     $pdf->SetDrawColor( 229, 231, 235 );
 
     $total_ht = 0;
-    $fill = false;
 
     foreach ( $items as $item ) {
         $qty = floatval( $item['quantite'] );
