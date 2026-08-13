@@ -3,31 +3,40 @@ Theme Name: Ivoire Sablage
 Theme URI: https://ivoiresablage.com/
 Author: Jules (Ivoire Sablage Theme Developer)
 Author URI: https://ivoiresablage.com/
-Description: Thème WordPress professionnel, moderne, élégant, responsive et entièrement personnalisable pour IVOIRE SABLAGE, spécialiste du sablage, décapage, peinture industrielle et traitement anticorrosion en Côte d'Ivoire.
-Version: 1.0.0
+Description: Thème WordPress professionnel, ultra-moderne, haut de gamme, élégant, responsive et entièrement personnalisable pour IVOIRE SABLAGE, spécialiste du sablage, décapage, peinture industrielle et traitement anticorrosion en Côte d'Ivoire.
+Version: 2.0.0
 License: GNU GPLv2 or later
 Text Domain: ivoire-sablage
 Tags: custom-menu, featured-images, full-width-template, theme-options, translation-ready, portfolio
 */
 
-/* --- COULEURS ET VARIABLES DE LA MARQUE ---
-   Bleu Industriel: #1e3a8a (ou #024B90 d'après l'analyse du logo)
-   Gris Anthracite: #1f2937
-   Blanc/Off-White: #f9fafb
-   Couleur Accent: #3b82f6 (Bleu éclatant)
+/* --- THEME DESIGN SYSTEM (Premium Cinematic & Industrial High-End) ---
+   Bleu Sombre Abyssal: #0b192c (Cinematic Background & Premium feeling)
+   Bleu Industriel Électrique: #1e5f94 (Primary Corporate & Trust)
+   Bleu Indigo Profond: #153448 (Secondary sections / Accent Cards)
+   Or / Ambre Chaud: #f5a623 (Call to Action / Interactive Elements / Stars)
+   Blanc Lumineux: #ffffff
+   Gris de Fond Doux: #f8fafc (Pure & Clean layouts)
 */
 
 :root {
-    --color-primary: #024b90; /* Bleu Ivoire Sablage */
-    --color-primary-hover: #01376b;
-    --color-secondary: #4b5563; /* Gris */
-    --color-dark: #111827; /* Gris anthracite */
-    --color-light: #f3f4f6; /* Blanc cassé */
-    --color-accent: #3b82f6; /* Accent bleu */
+    --color-primary: #1e5f94;
+    --color-primary-hover: #15456c;
+    --color-secondary: #153448;
+    --color-dark: #0b192c;
+    --color-light: #f8fafc;
+    --color-accent: #f5a623;
+    --color-accent-hover: #d98d16;
+    --color-text-dark: #0f172a;
+    --color-text-light: #64748b;
     --font-primary: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    --transition-fast: 0.2s ease-in-out;
-    --transition-medium: 0.3s ease-in-out;
-    --container-width: 1200px;
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-medium: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    --container-width: 1240px;
+    --border-radius: 12px;
+    --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 12px -2px rgba(15, 23, 42, 0.03);
+    --shadow-premium: 0 20px 40px -10px rgba(11, 25, 44, 0.12), 0 10px 20px -5px rgba(11, 25, 44, 0.05);
 }
 
 * {
@@ -39,8 +48,8 @@ Tags: custom-menu, featured-images, full-width-template, theme-options, translat
 body {
     font-family: var(--font-primary);
     font-size: 16px;
-    line-height: 1.6;
-    color: var(--color-dark);
+    line-height: 1.7;
+    color: var(--color-text-dark);
     background-color: #ffffff;
     overflow-x: hidden;
 }
@@ -65,78 +74,129 @@ img {
     width: 100%;
     max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
 }
 
-/* Custom Utilities */
-.text-center { text-align: center; }
-.btn {
-    display: inline-block;
-    padding: 12px 28px;
-    border-radius: 4px;
-    font-weight: 600;
+/* Elegant Section Titles */
+.section-tag {
+    font-size: 13px;
+    font-weight: 800;
     text-transform: uppercase;
-    font-size: 14px;
-    letter-spacing: 0.5px;
+    color: var(--color-primary);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    display: inline-block;
+    position: relative;
+    padding-left: 20px;
+}
+
+.section-tag::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 2px;
+    background-color: var(--color-primary);
+}
+
+.section-title {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--color-dark);
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+}
+
+.section-desc {
+    font-size: 17px;
+    color: var(--color-text-light);
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* Custom Buttons & Micro-Interactions */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    border-radius: var(--border-radius);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
     cursor: pointer;
     border: none;
     transition: var(--transition-medium);
+    gap: 8px;
 }
 
 .btn-primary {
-    background-color: var(--color-primary);
+    background: linear-gradient(135deg, var(--color-primary), #297ab7);
     color: #ffffff !important;
+    box-shadow: 0 10px 20px -10px rgba(30, 95, 148, 0.4);
 }
 
 .btn-primary:hover {
-    background-color: var(--color-primary-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(2, 75, 144, 0.3);
+    background: linear-gradient(135deg, #256f9d, var(--color-primary-hover));
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px -10px rgba(30, 95, 148, 0.6);
 }
 
 .btn-accent {
-    background-color: var(--color-accent);
-    color: #ffffff !important;
+    background: linear-gradient(135deg, var(--color-accent), #f9b642);
+    color: var(--color-dark) !important;
+    box-shadow: 0 10px 20px -10px rgba(245, 166, 35, 0.4);
 }
 
 .btn-accent:hover {
-    background-color: var(--color-primary);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    background: linear-gradient(135deg, #e39518, var(--color-accent-hover));
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px -10px rgba(245, 166, 35, 0.6);
 }
 
 .btn-outline {
     background-color: transparent;
     color: #ffffff !important;
-    border: 2px solid #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px);
 }
 
 .btn-outline:hover {
     background-color: #ffffff;
     color: var(--color-dark) !important;
-    transform: translateY(-2px);
+    border-color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px -10px rgba(255, 255, 255, 0.3);
 }
 
 .btn-dark {
     background-color: var(--color-dark);
     color: #ffffff !important;
+    box-shadow: 0 10px 20px -10px rgba(11, 25, 44, 0.4);
 }
 
 .btn-dark:hover {
     background-color: var(--color-primary);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
-/* Grid Layout */
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+/* Grid Layouts */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 
 @media (max-width: 1024px) {
     .grid-3 { grid-template-columns: repeat(2, 1fr); }
     .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .section-title { font-size: 32px; }
 }
 
 @media (max-width: 768px) {
     .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .btn { width: 100%; text-align: center; }
 }
