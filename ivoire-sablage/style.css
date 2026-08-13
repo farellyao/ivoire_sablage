@@ -1,0 +1,142 @@
+/*
+Theme Name: Ivoire Sablage
+Theme URI: https://ivoiresablage.com/
+Author: Jules (Ivoire Sablage Theme Developer)
+Author URI: https://ivoiresablage.com/
+Description: Thème WordPress professionnel, moderne, élégant, responsive et entièrement personnalisable pour IVOIRE SABLAGE, spécialiste du sablage, décapage, peinture industrielle et traitement anticorrosion en Côte d'Ivoire.
+Version: 1.0.0
+License: GNU GPLv2 or later
+Text Domain: ivoire-sablage
+Tags: custom-menu, featured-images, full-width-template, theme-options, translation-ready, portfolio
+*/
+
+/* --- COULEURS ET VARIABLES DE LA MARQUE ---
+   Bleu Industriel: #1e3a8a (ou #024B90 d'après l'analyse du logo)
+   Gris Anthracite: #1f2937
+   Blanc/Off-White: #f9fafb
+   Couleur Accent: #3b82f6 (Bleu éclatant)
+*/
+
+:root {
+    --color-primary: #024b90; /* Bleu Ivoire Sablage */
+    --color-primary-hover: #01376b;
+    --color-secondary: #4b5563; /* Gris */
+    --color-dark: #111827; /* Gris anthracite */
+    --color-light: #f3f4f6; /* Blanc cassé */
+    --color-accent: #3b82f6; /* Accent bleu */
+    --font-primary: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    --transition-fast: 0.2s ease-in-out;
+    --transition-medium: 0.3s ease-in-out;
+    --container-width: 1200px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-dark);
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Custom Utilities */
+.text-center { text-align: center; }
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-medium);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(2, 75, 144, 0.3);
+}
+
+.btn-accent {
+    background-color: var(--color-accent);
+    color: #ffffff !important;
+}
+
+.btn-accent:hover {
+    background-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #ffffff !important;
+    border: 2px solid #ffffff;
+}
+
+.btn-outline:hover {
+    background-color: #ffffff;
+    color: var(--color-dark) !important;
+    transform: translateY(-2px);
+}
+
+.btn-dark {
+    background-color: var(--color-dark);
+    color: #ffffff !important;
+}
+
+.btn-dark:hover {
+    background-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* Grid Layout */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+@media (max-width: 1024px) {
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
