@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUTBREAK: TAG & SURVIVE 3D</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #080914; color: #fff; overflow: hidden; width: 100vw; height: 100vh; }
+        #canvas-container { width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 1; }
+
+        /* HUD Overlay */
+        #hud { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; }
+
+        .top-bar { display: flex; justify-content: space-between; align-items: flex-start; }
+
+        .timer-card { background: rgba(11, 15, 30, 0.85); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.1); padding: 15px 30px; border-radius: 16px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .timer-label { font-size: 12px; letter-spacing: 2px; color: #8a99ad; text-transform: uppercase; }
+        .timer-val { font-size: 42px; font-weight: 900; color: #00ffcc; text-shadow: 0 0 20px rgba(0,255,204,0.5); font-family: monospace; }
+
+        .role-banner { background: rgba(255, 45, 85, 0.2); border: 2px solid #ff2d55; padding: 12px 24px; border-radius: 30px; font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: 1.5px; display: flex; align-items: center; gap: 10px; box-shadow: 0 0 20px rgba(255,45,85,0.4); animation: pulse 1.5s infinite alternate; }
+        .role-banner.survivor { background: rgba(0, 225, 255, 0.2); border-color: #00e1ff; box-shadow: 0 0 20px rgba(0,225,255,0.4); animation: none; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        /* Leaderboard & Controls info */
+        .bottom-bar { display: flex; justify-content: space-between; align-items: flex-end; }
+        .controls-info { background: rgba(0,0,0,0.6); padding: 12px 20px; border-radius: 12px; font-size: 13px; color: #a0aec0; }
+        .key { background: #1a202c; color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: bold; border: 1px solid #4a5568; }
+
+        /* Login Modal */
+        #login-modal { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; background: radial-gradient(circle at center, #1a2035 0%, #080914 100%); display: flex; align-items: center; justify-content: center; }
+        .modal-card { background: rgba(16, 22, 42, 0.95); border: 1px solid rgba(255,255,255,0.1); width: 420px; padding: 40px; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); text-align: center; }
+        .modal-card h1 { font-size: 32px; font-weight: 900; background: linear-gradient(135deg, #00ffcc, #0077ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .modal-card p { font-size: 14px; color: #8a99ad; margin-bottom: 25px; line-height: 1.5; }
+        .input-group { margin-bottom: 25px; }
+        .input-group input { width: 100%; padding: 15px; border-radius: 12px; border: 2px solid #2d3748; background: #0f1423; color: #fff; font-size: 16px; outline: none; transition: 0.3s; text-align: center; }
+        .input-group input:focus { border-color: #00ffcc; box-shadow: 0 0 15px rgba(0,255,204,0.3); }
+        .btn-play { width: 100%; padding: 16px; border-radius: 12px; border: none; background: linear-gradient(135deg, #ff2d55, #ff6b00); color: #fff; font-size: 18px; font-weight: 800; text-transform: uppercase; cursor: pointer; transition: 0.3s; box-shadow: 0 10px 25px rgba(255,45,85,0.4); }
+        .btn-play:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(255,45,85,0.6); }
+
+        /* Toast Notifications */
+        #toast { position: absolute; top: 120px; left: 50%; transform: translateX(-50%); z-index: 50; padding: 12px 28px; border-radius: 30px; font-weight: 800; font-size: 16px; pointer-events: none; opacity: 0; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(10px); }
+    </style>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <!-- HUD Overlay -->
+    <div id="hud" style="display: none;">
+        <div class="top-bar">
+            <div class="timer-card">
+                <div class="timer-label">TEMPS RESTANT</div>
+                <div class="timer-val" id="timer">60</div>
+            </div>
+            <div id="role-banner" class="role-banner survivor">
+                <span id="role-icon">🛡️</span> <span id="role-text">SURVIVANT</span>
+            </div>
+        </div>
+
+        <div class="bottom-bar">
+            <div class="controls-info">
+                Déplacement : <span class="key">Z</span> <span class="key">Q</span> <span class="key">S</span> <span class="key">D</span> ou <span class="key">Flèches</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"></div>
+
+    <!-- Login Modal -->
+    <div id="login-modal">
+        <div class="modal-card">
+            <h1>OUTBREAK 3D</h1>
+            <p>Esquivez le joueur infecté pendant 60 secondes. Si vous êtes touché, transmettez l'infection avant la fin du chrono pour survivre !</p>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Entrez votre pseudo..." maxlength="15">
+            </div>
+            <button class="btn-play" id="start-btn">ENTRER DANS L'ARÈNE</button>
+        </div>
+    </div>
+
+    <script>
+        // Web Audio API Sound System
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(freq, type, duration) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        // Socket Connection
+        const socket = io();
+        let myId = null;
+        let playersData = {};
+        let myPlayerMesh = null;
+        const playerMeshes = {};
+        const powerupMeshes = {};
+
+        // Three.js Setup
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x080914);
+        scene.fog = new THREE.FogExp2(0x080914, 0.015);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        dirLight.position.set(20, 40, 20);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 2048;
+        dirLight.shadow.mapSize.height = 2048;
+        scene.add(dirLight);
+
+        // Arena Construction
+        const MAP_SIZE = 80;
+        const floorGeo = new THREE.PlaneGeometry(MAP_SIZE, MAP_SIZE);
+        const floorMat = new THREE.MeshStandardMaterial({ color: 0x121829, roughness: 0.8, metalness: 0.2 });
+        const floor = new THREE.Mesh(floorGeo, floorMat);
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        // Neon Grid Lines on Floor
+        const grid = new THREE.GridHelper(MAP_SIZE, 40, 0x00ffcc, 0x1e293b);
+        grid.position.y = 0.01;
+        scene.add(grid);
+
+        // Obstacles in Arena
+        function createObstacle(x, z, w, h, d, color) {
+            const geo = new THREE.BoxGeometry(w, h, d);
+            const mat = new THREE.MeshStandardMaterial({ color: color || 0x1e293b, roughness: 0.4, metalness: 0.6 });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.position.set(x, h/2, z);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            scene.add(mesh);
+        }
+        createObstacle(-15, -15, 6, 4, 6, 0x00e1ff);
+        createObstacle(15, 15, 6, 4, 6, 0x00e1ff);
+        createObstacle(-15, 15, 8, 3, 4, 0xff0055);
+        createObstacle(15, -15, 8, 3, 4, 0xff0055);
+        createObstacle(0, 0, 10, 5, 10, 0x2d3748);
+
+        // Player Creation Function
+        function createPlayerMesh(data) {
+            const group = new THREE.Group();
+
+            // Body
+            const bodyGeo = new THREE.CapsuleGeometry(0.8, 1.2, 8, 16);
+            const bodyMat = new THREE.MeshStandardMaterial({
+                color: data.isInfected ? 0xff0055 : 0x00e1ff,
+                roughness: 0.3,
+                metalness: 0.8,
+                emissive: data.isInfected ? 0xff0033 : 0x004466,
+                emissiveIntensity: 0.5
+            });
+            const body = new THREE.Mesh(bodyGeo, bodyMat);
+            body.position.y = 1.4;
+            body.castShadow = true;
+            group.add(body);
+
+            // Light Aura
+            const light = new THREE.PointLight(data.isInfected ? 0xff0055 : 0x00e1ff, 2, 8);
+            light.position.y = 1.5;
+            group.add(light);
+
+            // Name Tag Canvas Sprite
+            const canvas = document.createElement('canvas');
+            canvas.width = 256; canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff'; ctx.font = 'Bold 28px Arial'; ctx.textAlign = 'center';
+            ctx.fillText(data.name, 128, 40);
+            const texture = new THREE.CanvasTexture(canvas);
+            const spriteMat = new THREE.SpriteMaterial({ map: texture });
+            const sprite = new THREE.Sprite(spriteMat);
+            sprite.position.y = 3.2; sprite.scale.set(4, 1, 1);
+            group.add(sprite);
+
+            scene.add(group);
+            return { group, body, light, sprite };
+        }
+
+        // Controls
+        const keys = {};
+        window.addEventListener('keydown', e => keys[e.code] = true);
+        window.addEventListener('keyup', e => keys[e.code] = false);
+
+        // Start Game Listener
+        document.getElementById('start-btn').addEventListener('click', () => {
+            const name = document.getElementById('username').value.trim();
+            document.getElementById('login-modal').style.display = 'none';
+            document.getElementById('hud').style.display = 'flex';
+            audioCtx.resume();
+            socket.emit('joinGame', name);
+        });
+
+        // Socket Events
+        socket.on('initPlayer', (data) => {
+            myId = data.id;
+        });
+
+        socket.on('gameTick', (data) => {
+            document.getElementById('timer').innerText = data.timer;
+            playersData = data.players;
+
+            // Sync Meshes
+            Object.keys(playersData).forEach(id => {
+                const p = playersData[id];
+                if (p.isEliminated) {
+                    if (playerMeshes[id]) {
+                        scene.remove(playerMeshes[id].group);
+                        delete playerMeshes[id];
+                    }
+                    return;
+                }
+
+                if (!playerMeshes[id]) {
+                    playerMeshes[id] = createPlayerMesh(p);
+                }
+
+                // Update colors/emissive if infected
+                const m = playerMeshes[id];
+                if (p.isInfected) {
+                    m.body.material.color.setHex(0xff0055);
+                    m.body.material.emissive.setHex(0xff0033);
+                    m.light.color.setHex(0xff0055);
+                } else {
+                    m.body.material.color.setHex(0x00e1ff);
+                    m.body.material.emissive.setHex(0x004466);
+                    m.light.color.setHex(0x00e1ff);
+                }
+
+                // Position interpolation for non-local players
+                if (id !== myId) {
+                    m.group.position.set(p.x, 0, p.z);
+                }
+            });
+
+            // Update local player HUD
+            if (playersData[myId]) {
+                const me = playersData[myId];
+                const banner = document.getElementById('role-banner');
+                if (me.isInfected) {
+                    banner.className = 'role-banner';
+                    document.getElementById('role-icon').innerText = '☣️';
+                    document.getElementById('role-text').innerText = 'VOUS ÊTES INFECTÉ ! TOUCHER QUELQU\'UN !';
+                } else {
+                    banner.className = 'role-banner survivor';
+                    document.getElementById('role-icon').innerText = '🛡️';
+                    document.getElementById('role-text').innerText = 'SURVIVANT — FUYEZ !';
+                }
+            }
+        });
+
+        socket.on('infectionTransferred', (data) => {
+            playSound(600, 'sawtooth', 0.3);
+            showToast('⚠️ INFECTION TRANSMISE !');
+        });
+
+        socket.on('playerEliminated', (data) => {
+            playSound(200, 'square', 0.5);
+            showToast('💀 ' + data.name + ' A ÉTÉ ÉLIMINÉ !');
+        });
+
+        socket.on('gameOver', (data) => {
+            playSound(800, 'sine', 1.0);
+            showToast('🏆 VICTOIRE DE : ' + data.winner + ' !');
+        });
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.className = 'show';
+            setTimeout(() => { t.className = ''; }, 2500);
+        }
+
+        // Game Loop / Local Movement
+        let lastTime = performance.now();
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const now = performance.now();
+            const delta = (now - lastTime) / 1000;
+            lastTime = now;
+
+            if (myId && playersData[myId] && playerMeshes[myId]) {
+                const me = playersData[myId];
+                let speed = me.speed || 0.3;
+                let moveX = 0, moveZ = 0;
+
+                if (keys['KeyW'] || keys['ArrowUp']) moveZ -= speed;
+                if (keys['KeyS'] || keys['ArrowDown']) moveZ += speed;
+                if (keys['KeyA'] || keys['ArrowLeft']) moveX -= speed;
+                if (keys['KeyD'] || keys['ArrowRight']) moveX += speed;
+
+                me.x += moveX;
+                me.z += moveZ;
+
+                // Map bounds
+                const limit = MAP_SIZE / 2 - 2;
+                me.x = Math.max(-limit, Math.min(limit, me.x));
+                me.z = Math.max(-limit, Math.min(limit, me.z));
+
+                playerMeshes[myId].group.position.set(me.x, 0, me.z);
+
+                // Camera follow
+                camera.position.set(me.x, me.x * 0 + 20, me.z + 25);
+                camera.lookAt(me.x, 0, me.z);
+
+                // Send update to server
+                socket.emit('playerMove', { x: me.x, z: me.z });
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
